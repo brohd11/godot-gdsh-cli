@@ -12,10 +12,13 @@ gdsh package install terrain3d  # a reviewed command package, into ~/.gdsh/packa
 gdsh new tools bake             # a command script, in ~/.gdsh/commands
 gdsh editor                     # open the project in its Godot editor
 gdsh run res://main.tscn        # run the project (or a scene) in its Godot
+gdsh godot --headless my-commands # invoke the project's Godot with custom arguments
+gdsh godot --path               # print the selected Godot executable
+gdsh godot list                 # list registered Godot versions and paths
 ```
 
 The line is gdsh syntax, the same as in the Editor Console, not your shell's: quote it so your shell
-passes it whole. A first word that is one of gdsh's own commands (`new`, `package`, `dirs`, `editor`, `run`,
+passes it whole. A first word that is one of gdsh's own commands (`new`, `package`, `dirs`, `editor`, `run`, `godot`,
 `register`, `update`) runs that command; `gdsh -c '<line>'` always runs a line. See `gdsh --help`.
 
 `gdsh package` groups the package commands: `search`, `install`, `list`, `update` and `uninstall`.
@@ -24,6 +27,20 @@ passes it whole. A first word that is one of gdsh's own commands (`new`, `packag
 `gdsh editor` and `gdsh run` start the project's Godot (picked as below) with `--path <project>`, from
 any folder inside it. `editor` returns at once; `run` stays in the foreground with Godot's output, and
 Ctrl-C stops it. A scene and other Godot flags pass through: `gdsh run res://level.tscn --debug-collisions`.
+
+`gdsh godot <args>...` invokes the same Godot in the foreground with `--path <project>` and your
+arguments. With no arguments it runs the project. A sole `--path` instead prints just the executable
+path, without starting Godot, so scripts can use it directly (quote the substitution for paths with spaces):
+
+```sh
+"$(gdsh godot --path)" my-commands
+```
+
+`gdsh godot list` lists registered versions and paths in registry order, including missing executables,
+and works outside a project. An empty or missing registry produces no output. Register binaries with
+`gdsh register <path to godot>`. Use `gdsh godot -- --help` for Godot's own help; `gdsh godot --help`
+shows wrapper help. `gdsh godot --path <dir>` passes that option through to Godot.
+The `godot` command belongs to this CLI; `mcp_sh_godot gdsh godot` rejects it as unknown.
 
 ## Install
 

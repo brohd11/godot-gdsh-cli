@@ -91,6 +91,22 @@ func TestHelpAndDispatch(t *testing.T) {
 	}
 }
 
+func TestGodotIsCLIOnly(t *testing.T) {
+	h := testHost()
+	h.Prog = "mcp_sh_godot gdsh"
+	if _, ok := h.Find("godot"); ok {
+		t.Fatal("godot must not be a shared verb")
+	}
+	if strings.Contains(h.Help(), "gdsh godot") {
+		t.Fatal("godot must not appear in shared help")
+	}
+	for _, args := range [][]string{{"godot"}, {"godot", "--path"}, {"godot", "list"}} {
+		if out, errOut, code := run(t, h, args...); code != 2 || out != "" || !strings.Contains(errOut, `unknown command "godot"`) {
+			t.Errorf("%v: %d %q %q", args, code, out, errOut)
+		}
+	}
+}
+
 func TestNew(t *testing.T) {
 	home := env(t)
 	h := testHost()

@@ -32,6 +32,9 @@ const helpHead = `Usage: gdsh '<line>'                run a gdsh line in the enc
                                     open the project in its Godot editor (returns at once)
        gdsh run [<scene>] [<godot args>...]
                                     run the project, or a scene, in its Godot; Ctrl-C stops it
+       gdsh godot [<godot args>...] invoke the project's Godot in the foreground
+       gdsh godot --path           print the selected Godot executable, without running it
+       gdsh godot list             list registered Godot versions and executable paths
        gdsh register [<godot>...]   record Godot binaries in ~/.gdsh/executables
        gdsh update [--check]        install the latest gdsh release over this binary
        gdsh --version | --help
@@ -93,6 +96,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return editorCmd(args[1:], stdout, stderr)
 	case "run":
 		return runCmd(args[1:], stdout, stderr)
+	case "godot":
+		return godotCmd(args[1:], stdout, stderr)
 	case "update":
 		cmd := selfupdate.NewUpdateCommand(updateRepo, "gdsh", version)
 		cmd.SetArgs(args[1:])
