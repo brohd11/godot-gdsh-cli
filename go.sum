@@ -1,7 +1,7 @@
-github.com/brohd11/gdsh-pkg v0.3.0 h1:r58cuFTTgC5tq5qmKlN1AcJIhgnFN151vFcj4wNI+ao=
-github.com/brohd11/gdsh-pkg v0.3.0/go.mod h1:0nsmCjIIMS2A0DRCy9JnifdueWTE6xAuIvSWJujRWgY=
-github.com/brohd11/go-gdpackage-spec v0.1.0 h1:/ht0PKe7twLOXRT6kP059bijfNUFq9PEuDpdN29XdBg=
-github.com/brohd11/go-gdpackage-spec v0.1.0/go.mod h1:7xDNencQg6EdLABnxpEPYL1i92UgsDaWpRPz2ADc0C8=
+github.com/brohd11/gdsh-pkg v0.4.0 h1:CFkcEv+TOOWC82U+aetgZk+Lth1okriKJ1gp9vrKE6g=
+github.com/brohd11/gdsh-pkg v0.4.0/go.mod h1:6gnBAu9lBtnWMwRSRnNLV8giCbFs6rtCBQ5MeBKEP+I=
+github.com/brohd11/go-gdpackage-spec v0.3.0 h1:kq3EkJGHRRigJVGeWAN0wIKk3V1FpHZUl+X8HGdT2UY=
+github.com/brohd11/go-gdpackage-spec v0.3.0/go.mod h1:7xDNencQg6EdLABnxpEPYL1i92UgsDaWpRPz2ADc0C8=
 github.com/brohd11/goutil v0.2.1 h1:prc6cRp24rjHLopQLW11MOe0CGPsQa88lLFUa3Y/bm4=
 github.com/brohd11/goutil v0.2.1/go.mod h1:CNwpa6c70oSgx4GeBgVpa3o38yOVfkBEtr0tqd1jRYs=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
