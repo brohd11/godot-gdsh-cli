@@ -47,7 +47,11 @@ jobs:
             macOS) asset="Godot_v${GODOT_VERSION}_macos.universal.zip" ;;
           esac
           gh release download "$GODOT_VERSION" -R godotengine/godot-builds -p "$asset" -D "$dl"
-          unzip -q "$dl/$asset" -d "$RUNNER_TEMP/godot"
+          # Git Bash on the Windows runner has no unzip; Expand-Archive is what install.ps1 uses too.
+          case "$RUNNER_OS" in
+            Windows) pwsh -NoProfile -Command "Expand-Archive -LiteralPath '$dl/$asset' -DestinationPath '$RUNNER_TEMP/godot' -Force" ;;
+            *) unzip -q "$dl/$asset" -d "$RUNNER_TEMP/godot" ;;
+          esac
           case "$RUNNER_OS" in
             Windows) bin="$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_win64.exe" ;;
             Linux) bin="$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_linux.x86_64"; chmod +x "$bin" ;;
